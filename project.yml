@@ -1,0 +1,53 @@
+name: HabitTracker
+options:
+  bundleIdPrefix: com.habittracker
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  HabitTracker:
+    type: application
+    platform: iOS
+    sources:
+      - path: HabitTracker
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.habittracker.app
+        INFOPLIST_FILE: HabitTracker/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: HabitTracker/HabitTracker.entitlements
+    dependencies:
+      - target: HabitTrackerWidgetExtension
+        embed: true
+
+  HabitTrackerWidgetExtension:
+    type: app-extension
+    platform: iOS
+    productName: HabitTrackerWidget
+    sources:
+      - path: HabitTrackerWidget
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.habittracker.app.widget
+        INFOPLIST_FILE: HabitTrackerWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: HabitTrackerWidget/HabitTrackerWidget.entitlements
+        SKIP_INSTALL: YES
+
+schemes:
+  HabitTracker:
+    build:
+      targets:
+        HabitTracker: all
+    run:
+      config: Debug
